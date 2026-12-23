@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" width="1600" height="960" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="960" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="800" y="58" text-anchor="middle" font-size="32" font-weight="700" fill="#0F172A">Agent on a leash: how it works</text>
+  <text x="800" y="94" text-anchor="middle" font-size="18" fill="#475569">The AI proposes  ·  plain code decides what it may do  ·  the owner approves anything public</text>
+
+  <!-- ① Sources -->
+  <rect x="40" y="130" width="320" height="580" rx="16" fill="#F4F7FB" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="60" y="166" font-size="19" font-weight="700" fill="#0F172A">① Customers &amp; platforms</text>
+  <text x="60" y="198" font-size="13" font-weight="600" fill="#64748B" letter-spacing="0.5">PUBLIC: COMMENTS &amp; REVIEWS</text>
+  <g font-size="15" fill="#1E293B">
+    <rect x="60" y="210" width="280" height="36" rx="8" fill="#FFF" stroke="#CBD5E1"/><text x="76" y="233">Google reviews <tspan fill="#F59E0B">★★★★★</tspan></text>
+    <rect x="60" y="254" width="280" height="36" rx="8" fill="#FFF" stroke="#CBD5E1"/><text x="76" y="277">Instagram comments</text>
+    <rect x="60" y="298" width="280" height="36" rx="8" fill="#FFF" stroke="#CBD5E1"/><text x="76" y="321">Facebook comments</text>
+  </g>
+  <text x="60" y="368" font-size="13" font-weight="600" fill="#64748B" letter-spacing="0.5">PRIVATE: MESSAGES</text>
+  <g font-size="15" fill="#1E293B">
+    <rect x="60" y="380" width="280" height="36" rx="8" fill="#FFF" stroke="#CBD5E1"/><text x="76" y="403">Instagram DMs</text>
+    <rect x="60" y="424" width="280" height="36" rx="8" fill="#FFF" stroke="#CBD5E1"/><text x="76" y="447">Messenger</text>
+    <rect x="60" y="468" width="280" height="36" rx="8" fill="#FFF" stroke="#CBD5E1"/><text x="76" y="491">WhatsApp</text>
+  </g>
+  <rect x="60" y="528" width="280" height="36" rx="8" fill="#FFF" stroke="#64748B" stroke-dasharray="5 4"/>
+  <text x="76" y="551" font-size="15" fill="#1E293B"><tspan font-family="Menlo, monospace">/send</tspan>  public demo form</text>
+  <g font-size="13" fill="#64748B">
+    <text x="60" y="610">Today: demo data. A real platform</text>
+    <text x="60" y="630">sync writes to the same tables</text>
+    <text x="60" y="650">through one endpoint, so adding</text>
+    <text x="60" y="670">a platform needs no other changes.</text>
+  </g>
+
+  <!-- arrow 1 → 2 -->
+  <line x1="360" y1="420" x2="418" y2="420" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="389" y="410" text-anchor="middle" font-size="12" fill="#475569">sync</text>
+
+  <!-- ② App -->
+  <rect x="420" y="130" width="540" height="580" rx="16" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
+  <text x="440" y="166" font-size="19" font-weight="700" fill="#0F172A">② The app  <tspan font-weight="400" fill="#6D28D9">Next.js + PostgreSQL</tspan></text>
+
+  <rect x="440" y="184" width="500" height="124" rx="10" fill="#FFF" stroke="#DDD6FE"/>
+  <text x="456" y="208" font-size="14" font-weight="600" fill="#334155">Owner UI  <tspan font-weight="400" fill="#64748B">password-protected, live refresh every 15 s</tspan></text>
+  <g text-anchor="middle">
+    <rect x="456" y="222" width="150" height="70" rx="8" fill="#EDE9FE"/>
+    <text x="531" y="250" font-size="16" font-weight="700" fill="#4C1D95">Inbox</text>
+    <text x="531" y="272" font-size="12" fill="#5B21B6">approve · reply · like</text>
+    <rect x="615" y="222" width="150" height="70" rx="8" fill="#EDE9FE"/>
+    <text x="690" y="250" font-size="16" font-weight="700" fill="#4C1D95">Bookings</text>
+    <text x="690" y="272" font-size="12" fill="#5B21B6">confirm · decline · add</text>
+    <rect x="774" y="222" width="150" height="70" rx="8" fill="#EDE9FE"/>
+    <text x="849" y="250" font-size="16" font-weight="700" fill="#4C1D95">Dashboard</text>
+    <text x="849" y="272" font-size="12" fill="#5B21B6">insights · advisory chat</text>
+  </g>
+
+  <rect x="440" y="324" width="500" height="200" rx="10" fill="#FFF" stroke="#DDD6FE"/>
+  <text x="456" y="348" font-size="14" font-weight="600" fill="#334155">API</text>
+  <g font-family="Menlo, monospace" font-size="13" fill="#1E293B">
+    <text x="456" y="378">POST /api/interactions</text>     <text x="720" y="378" font-family="-apple-system, Helvetica, sans-serif" fill="#64748B">← platform sync</text>
+    <text x="456" y="406">POST /api/public/messages</text>  <text x="720" y="406" font-family="-apple-system, Helvetica, sans-serif" fill="#64748B">← /send, rate-limited</text>
+    <text x="456" y="434">GET  /api/agent/inbox</text>      <text x="720" y="434" font-family="-apple-system, Helvetica, sans-serif" fill="#64748B">→ agent's work queue</text>
+    <text x="456" y="462">POST /api/suggestions</text>      <text x="720" y="462" font-family="-apple-system, Helvetica, sans-serif" fill="#64748B">← agent's proposals</text>
+    <text x="456" y="490">/api/bookings  /api/agent/chat</text>
+  </g>
+  <text x="456" y="512" font-size="12" fill="#64748B">Agent endpoints need a secret token; owner endpoints need the login.</text>
+
+  <!-- DB cylinder -->
+  <path d="M440,560 L440,675 A250,16 0 0 0 940,675 L940,560" fill="#FFF" stroke="#A78BFA" stroke-width="1.5"/>
+  <ellipse cx="690" cy="560" rx="250" ry="16" fill="#EDE9FE" stroke="#A78BFA" stroke-width="1.5"/>
+  <text x="690" y="604" text-anchor="middle" font-size="16" font-weight="700" fill="#4C1D95">PostgreSQL</text>
+  <text x="690" y="630" text-anchor="middle" font-size="14" fill="#334155">posts · replies · suggestions · bookings</text>
+  <text x="690" y="654" text-anchor="middle" font-size="12" fill="#64748B">every suggestion and decision is kept: a full audit trail</text>
+
+  <!-- arrows 2 ↔ 3 -->
+  <path d="M940,429 H978 V226 H1043" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="992" y="327" text-anchor="middle" font-size="12" fill="#475569" transform="rotate(90 992 327)">queue</text>
+  <path d="M1045,645 H978 V457 H942" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="992" y="551" text-anchor="middle" font-size="12" fill="#475569" transform="rotate(90 992 551)">proposals</text>
+
+  <!-- ③ Agent -->
+  <rect x="1020" y="130" width="540" height="580" rx="16" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="1040" y="166" font-size="19" font-weight="700" fill="#0F172A">③ The AI agent  <tspan font-weight="400" fill="#15803D">Python, runs every 15 s</tspan></text>
+
+  <rect x="1045" y="184" width="490" height="84" rx="10" fill="#FFF" stroke="#BBF7D0"/>
+  <text x="1061" y="210" font-size="16" font-weight="700" fill="#14532D">1  Read the queue</text>
+  <text x="1061" y="234" font-size="13" fill="#334155">up to 20 new items + free booking slots</text>
+  <text x="1061" y="254" font-size="13" fill="#334155">+ the owner's own past replies, to copy their style</text>
+
+  <line x1="1290" y1="268" x2="1290" y2="286" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="1045" y="288" width="490" height="108" rx="10" fill="#FFF" stroke="#BBF7D0"/>
+  <text x="1061" y="314" font-size="16" font-weight="700" fill="#14532D">2  LLM drafts: one call per batch</text>
+  <text x="1061" y="338" font-size="13" fill="#334155">labels sentiment &amp; topic, rates the risk,</text>
+  <text x="1061" y="358" font-size="13" fill="#334155">proposes a like, a reply or a booking</text>
+  <text x="1061" y="382" font-size="12" fill="#64748B">follows <tspan font-family="Menlo, monospace">guidelines.md</tspan> (tone, risk) + <tspan font-family="Menlo, monospace">shop_info.md</tspan> (facts)</text>
+
+  <line x1="1290" y1="396" x2="1290" y2="414" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="1045" y="416" width="490" height="164" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2.5"/>
+  <text x="1061" y="443" font-size="16" font-weight="700" fill="#78350F">3  The leash: <tspan font-family="Menlo, monospace" font-size="15">rules.py</tspan></text>
+  <text x="1519" y="443" text-anchor="end" font-size="12" font-weight="600" fill="#92400E">plain code, no AI</text>
+  <g text-anchor="middle" font-size="13" font-weight="700">
+    <rect x="1061" y="458" width="146" height="34" rx="17" fill="#DCFCE7" stroke="#22C55E"/><text x="1134" y="480" fill="#166534">ALLOW</text>
+    <rect x="1217" y="458" width="146" height="34" rx="17" fill="#FFEDD5" stroke="#F97316"/><text x="1290" y="480" fill="#9A3412">ASK THE OWNER</text>
+    <rect x="1373" y="458" width="146" height="34" rx="17" fill="#FEE2E2" stroke="#EF4444"/><text x="1446" y="480" fill="#991B1B">DROP</text>
+  </g>
+  <text x="1061" y="518" font-size="13" fill="#451A03">links, promises, high risk, every booking → ask</text>
+  <text x="1061" y="540" font-size="13" fill="#451A03">spam → drop  ·  unknown risk → treated as high</text>
+  <text x="1061" y="562" font-size="13" fill="#451A03">default when no rule matches → ask</text>
+
+  <line x1="1290" y1="580" x2="1290" y2="598" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="1045" y="600" width="490" height="90" rx="10" fill="#FFF" stroke="#BBF7D0"/>
+  <text x="1061" y="626" font-size="16" font-weight="700" fill="#14532D">4  Send suggestions to the app</text>
+  <text x="1061" y="650" font-size="13" fill="#334155">the agent never acts on its own</text>
+  <text x="1061" y="670" font-size="13" fill="#334155">every decision is logged</text>
+
+  <!-- arrow 2 → 4 -->
+  <line x1="690" y1="692" x2="690" y2="748" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- ④ Owner -->
+  <rect x="40" y="750" width="1520" height="140" rx="16" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5"/>
+  <text x="60" y="784" font-size="19" font-weight="700" fill="#0F172A">④ The owner decides</text>
+  <g font-size="15" text-anchor="middle">
+    <rect x="60" y="804" width="310" height="62" rx="10" fill="#FFF" stroke="#FDA4AF"/>
+    <text x="215" y="830" font-weight="700" fill="#881337">Suggestion in the Inbox</text>
+    <text x="215" y="852" font-size="13" fill="#64748B">draft reply, like or booking</text>
+
+    <rect x="430" y="804" width="310" height="62" rx="10" fill="#FFF" stroke="#FDA4AF"/>
+    <text x="585" y="830" font-weight="700" fill="#881337">Confirm · Edit · Dismiss</text>
+    <text x="585" y="852" font-size="13" fill="#64748B">edits teach the agent the owner's style</text>
+
+    <rect x="800" y="804" width="310" height="62" rx="10" fill="#FFF" stroke="#FDA4AF"/>
+    <text x="955" y="830" font-weight="700" fill="#881337">App posts the reply / like</text>
+    <text x="955" y="852" font-size="13" fill="#64748B">or confirms the booking</text>
+
+    <rect x="1170" y="804" width="370" height="62" rx="10" fill="#FFF" stroke="#64748B" stroke-dasharray="5 4"/>
+    <text x="1355" y="830" font-weight="700" fill="#334155">Back to the platform ①</text>
+    <text x="1355" y="852" font-size="13" fill="#64748B">next step: real platform APIs</text>
+  </g>
+  <g stroke="#475569" stroke-width="2.5" marker-end="url(#arr)">
+    <line x1="370" y1="835" x2="428" y2="835"/>
+    <line x1="740" y1="835" x2="798" y2="835"/>
+    <line x1="1110" y1="835" x2="1168" y2="835"/>
+  </g>
+
+  <!-- Footer -->
+  <text x="800" y="930" text-anchor="middle" font-size="14" fill="#64748B">Live at 86-38-182-232.sslip.io  ·  own server (Verda) with HTTPS  ·  every commit deploys automatically  ·  one guidelines file drives all AI behaviour</text>
+</svg>

@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1270" width="1600" height="1270" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+    </marker>
+    <style>
+      .ph { font-size: 15px; font-weight: 700; fill: #0F172A; }
+      .phs { font-size: 12px; fill: #64748B; }
+      .lbl { font-size: 14px; fill: #0F172A; text-anchor: middle; }
+      .n { font-weight: 700; fill: #2563EB; }
+      .sub { font-size: 12px; fill: #64748B; text-anchor: middle; }
+      .mono { font-family: Menlo, monospace; font-size: 12px; }
+      .note { font-size: 12.5px; fill: #334155; text-anchor: middle; }
+      .ar { stroke: #334155; stroke-width: 2.2; fill: none; marker-end: url(#a); }
+    </style>
+  </defs>
+  <rect width="1600" height="1270" fill="#FFF"/>
+
+  <text x="800" y="52" text-anchor="middle" font-size="30" font-weight="700" fill="#0F172A">Data flow: the life of one customer comment</text>
+  <text x="800" y="86" text-anchor="middle" font-size="16" fill="#475569">Every arrow is data sent between parts. The AI only proposes; plain code decides (amber), the owner approves.</text>
+
+  <!-- phase bands -->
+  <rect x="20" y="190" width="1560" height="140" rx="10" fill="#F8FAFC"/>
+  <rect x="20" y="335" width="1560" height="135" rx="10" fill="#F1F5F9"/>
+  <rect x="20" y="475" width="1560" height="205" rx="10" fill="#F8FAFC"/>
+  <rect x="20" y="685" width="1560" height="275" rx="10" fill="#F1F5F9"/>
+  <rect x="20" y="965" width="1560" height="235" rx="10" fill="#F8FAFC"/>
+  <text x="36" y="216" class="ph">A · Arrives</text>
+  <text x="36" y="361" class="ph">B · Agent reads</text><text x="36" y="379" class="phs">every 15 seconds</text>
+  <text x="36" y="501" class="ph">C · AI drafts</text><text x="36" y="519" class="phs">one call per batch</text>
+  <text x="36" y="711" class="ph">D · Code decides</text><text x="36" y="729" class="phs">the leash</text>
+  <text x="36" y="991" class="ph">E · Owner decides</text>
+
+  <!-- lanes -->
+  <g stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 5">
+    <line x1="250" y1="170" x2="250" y2="1200"/>
+    <line x1="470" y1="170" x2="470" y2="1200"/>
+    <line x1="800" y1="170" x2="800" y2="1200"/>
+    <line x1="1150" y1="170" x2="1150" y2="1200"/>
+    <line x1="1460" y1="170" x2="1460" y2="1200"/>
+  </g>
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <rect x="160" y="118" width="180" height="52" rx="10" fill="#E2E8F0"/><text x="250" y="149" fill="#1E293B">Customer / platform</text>
+    <rect x="390" y="118" width="160" height="52" rx="10" fill="#FFE4E6"/><text x="470" y="149" fill="#881337">Owner</text>
+    <rect x="690" y="118" width="220" height="52" rx="10" fill="#EDE9FE"/><text x="800" y="141" fill="#4C1D95">App</text><text x="800" y="160" font-size="12" font-weight="400" fill="#6D28D9">Next.js + PostgreSQL</text>
+    <rect x="1050" y="118" width="200" height="52" rx="10" fill="#DCFCE7"/><text x="1150" y="141" fill="#14532D">Agent</text><text x="1150" y="160" font-size="12" font-weight="400" fill="#15803D">Python</text>
+    <rect x="1370" y="118" width="180" height="52" rx="10" fill="#E0F2FE"/><text x="1460" y="141" fill="#075985">LLM</text><text x="1460" y="160" font-size="12" font-weight="400" fill="#0369A1">DeepSeek</text>
+  </g>
+
+  <!-- A -->
+  <line x1="250" y1="240" x2="798" y2="240" class="ar"/>
+  <text x="525" y="230" class="lbl"><tspan class="n">1 </tspan> comment, review (+ stars) or private message</text>
+  <text x="525" y="258" class="sub mono">POST /api/interactions · /api/public/messages</text>
+  <rect x="640" y="272" width="320" height="48" rx="8" fill="#FFF" stroke="#C4B5FD"/>
+  <text x="800" y="292" class="note">saved as a row in <tspan font-family="Menlo, monospace">replies</tspan>; no sentiment yet = unread</text>
+  <text x="800" y="310" class="note">Inbox shows it as “Agent reading”</text>
+
+  <!-- B -->
+  <line x1="1150" y1="385" x2="802" y2="385" class="ar"/>
+  <text x="975" y="375" class="lbl"><tspan class="n">2 </tspan> ask for work</text>
+  <text x="975" y="403" class="sub mono">GET /api/agent/inbox</text>
+  <line x1="800" y1="440" x2="1148" y2="440" class="ar"/>
+  <text x="975" y="430" class="lbl"><tspan class="n">3 </tspan> up to 20 unread items + free slots</text>
+  <text x="975" y="458" class="sub">+ up to 8 of the owner's past replies (style)</text>
+
+  <!-- C -->
+  <line x1="1150" y1="535" x2="1458" y2="535" class="ar"/>
+  <text x="1305" y="507" class="lbl"><tspan class="n">4 </tspan> guidelines, shop info,</text>
+  <text x="1305" y="525" class="lbl">calendar, style examples</text>
+  <text x="1305" y="553" class="sub">+ the items as JSON (data, never orders)</text>
+  <line x1="1460" y1="590" x2="1152" y2="590" class="ar"/>
+  <text x="1305" y="580" class="lbl"><tspan class="n">5 </tspan> JSON per item</text>
+  <text x="1305" y="608" class="sub">sentiment · topic · risk · actions [type, text]</text>
+  <rect x="975" y="620" width="350" height="50" rx="8" fill="#FFF" stroke="#86EFAC"/>
+  <text x="1150" y="640" class="note">clean up: missing or invalid risk → “high”</text>
+  <text x="1150" y="658" class="note">item skipped → counted; after 3 tries → owner</text>
+
+  <!-- D -->
+  <line x1="1150" y1="735" x2="802" y2="735" class="ar"/>
+  <text x="975" y="725" class="lbl"><tspan class="n">6 </tspan> labels: sentiment + topic</text>
+  <text x="975" y="753" class="sub">item is now “read” · feeds the dashboard charts</text>
+  <rect x="975" y="768" width="350" height="64" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2.5"/>
+  <text x="1150" y="790" class="note" font-weight="700" fill="#78350F">filter by kind → rules.py</text>
+  <text x="1150" y="808" class="note" fill="#78350F">allow · ask the owner · drop</text>
+  <text x="1150" y="825" class="note" font-size="11.5" fill="#92400E">dropped actions only go to the audit log</text>
+  <line x1="1150" y1="865" x2="802" y2="865" class="ar"/>
+  <text x="975" y="855" class="lbl"><tspan class="n">7 </tspan> suggestion</text>
+  <text x="975" y="883" class="sub">action, text, decision (allow / ask), rule</text>
+  <rect x="620" y="893" width="360" height="62" rx="8" fill="#FFF" stroke="#C4B5FD"/>
+  <text x="800" y="913" class="note">server checks again: a booking always waits for the owner</text>
+  <text x="800" y="930" class="note">and its slot must be free</text>
+  <text x="800" y="947" class="note">allow (a safe like) → done now · ask → pending</text>
+
+  <!-- E -->
+  <line x1="800" y1="1010" x2="472" y2="1010" class="ar"/>
+  <text x="635" y="1000" class="lbl"><tspan class="n">8 </tspan> pending suggestion</text>
+  <text x="635" y="1028" class="sub">Inbox, refreshed every 15 s</text>
+  <line x1="470" y1="1065" x2="798" y2="1065" class="ar"/>
+  <text x="635" y="1055" class="lbl"><tspan class="n">9 </tspan> Confirm · Edit · Dismiss</text>
+  <rect x="640" y="1080" width="320" height="64" rx="8" fill="#FFF" stroke="#C4B5FD"/>
+  <text x="800" y="1100" class="note">reply saved: AI's draft + the text actually sent</text>
+  <text x="800" y="1117" class="note">or booking confirmed / declined</text>
+  <text x="800" y="1135" class="note" fill="#15803D">↺ edits become style examples in step 3</text>
+  <line x1="800" y1="1172" x2="252" y2="1172" stroke="#94A3B8" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#ag)"/>
+  <text x="525" y="1162" class="lbl" fill="#475569"><tspan class="n">10 </tspan> reply / like appears on the platform</text>
+  <text x="525" y="1190" class="sub">next step: real platform APIs</text>
+
+  <!-- legend -->
+  <g font-size="13" fill="#475569">
+    <line x1="420" y1="1236" x2="470" y2="1236" class="ar"/><text x="480" y="1241">data sent today</text>
+    <line x1="620" y1="1236" x2="670" y2="1236" stroke="#94A3B8" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#ag)"/><text x="680" y="1241">planned</text>
+    <rect x="770" y="1226" width="40" height="20" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/><text x="820" y="1241">decided by plain code, not AI</text>
+  </g>
+</svg>

@@ -21,7 +21,7 @@ architecture and how to run it locally.
 ## LLM cost (estimate)
 
 The comment agent makes one LLM call per 15-second tick, and only when something is waiting (up to 20 items
-per call). Prices for `deepseek-4-1-flash-1017` on Verda, per 1M tokens: input $0.075, cached input $0.003,
+per call). Prices for `deepseek-4-1-flash-1214` on Verda, per 1M tokens: input $0.075, cached input $0.003,
 output $0.30. Verda keeps the prompt cache for 2 hours.
 
 One call with one item: about 6,000 input tokens and 250 output tokens. The first 5,000 input tokens
